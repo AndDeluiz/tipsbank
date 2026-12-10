@@ -371,3 +371,26 @@ A utilização de **multi-stage build** permite que uma imagem seja criada utili
 - Tamanho final das imagens Python < 150 MB; `web` (nginx) < 30 MB
 
   ![Tamanho das Imagens](./etapa-1.2/docker-image-ls.png)
+
+---
+
+## Etapa 1.3 — Cluster kubeadm multi-node
+
+**Evidências**:
+
+- 3 nodes Ready
+
+  ![Cluster Ready](./etapa-1.3/cluster-ready.png)
+
+- Todos os pods do kube-system em Running
+
+  ![Running pods in kube-system namespace](./etapa-1.3/running-pods-in-kube-system.png)
+
+- Você consegue fazer kubectl run nginx --image=nginx e o pod vai para um worker (não para o control-plane, a menos que remova o taint — não remova)
+
+  ![Nginx Pod running in worker node](./etapa-1.3/nginx-pod-running.png)
+
+---
+
+## Etapa 1.4 - Namespaces, Deployments iniciais e Services
+
